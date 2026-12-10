@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brian Masila — Developer (Kenya) | Secure web apps, Python &amp; bots</title>
+<meta name="description" content="Brian Masila is a 20-year-old developer from Kenya building secure, useful web apps. Builder of Alevers rental management, Agri-Konnect marketplace and CogniCore desktop automation. Cisco-certified in cybersecurity.">
+<meta name="theme-color" content="#1a1715">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Brian Masila — Developer from Kenya">
+<meta property="og:description" content="I build secure, useful things for the web — Python systems, bots, and fast mobile-ready pages. Open to work.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a1715'/%3E%3Ctext x='32' y='42' font-family='sans-serif' font-size='26' font-weight='700' fill='%23fff7ef' text-anchor='middle'%3EBM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Dark amber glass (original) + editorial structure inspired by portfolio-frogs1.vercel.app */
+:root{
+  --bg:#1a1715; --text:#f5ede6; --muted:#b3a79d;
+  --glass:rgba(255,244,232,.08); --glass-strong:rgba(255,244,232,.14);
+  --glass-line:rgba(255,244,232,.16);
+  --amber:#c2794d; --amber-bright:#e7a977; --cream:#fff7ef; --ink:#1a1715;
+  --font-body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-serif:"Fraunces",Georgia,serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{position:relative;overflow-x:clip;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.6;margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.glow{position:absolute;z-index:0;pointer-events:none;top:calc(-1*env(safe-area-inset-top,0px));left:50%;width:100vw;transform:translateX(-50%);height:1100px;background:radial-gradient(ellipse 60% 48% at 50% 46%,rgba(204,128,82,.85) 0%,rgba(150,90,60,.55) 38%,rgba(26,23,21,0) 78%),radial-gradient(ellipse 90% 60% at 50% 0%,rgba(90,62,48,.55) 0%,rgba(26,23,21,0) 70%)}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto}
+.skip{position:fixed;left:16px;top:-60px;z-index:100;background:var(--cream);color:var(--ink);padding:10px 18px;border-radius:12px;text-decoration:none;font-weight:600;font-size:14px;transition:top .2s}
+.skip:focus{top:12px}
+a{color:inherit}
+h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.08;text-wrap:balance;font-weight:600}
+.label{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+:focus-visible{outline:2px solid var(--cream);outline-offset:3px;border-radius:8px}
+.glass{background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.serif-i{font-family:var(--font-serif);font-style:italic;font-weight:500;color:var(--amber-bright)}
+
+/* nav */
+.navbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:20;margin-top:12px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 18px;border-radius:18px;background:rgba(48,40,35,.72)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600}
+.mark{width:28px;height:28px;border-radius:50%;border:2px solid var(--cream);display:grid;place-items:center;font-size:10px;font-weight:700;flex:none}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-size:14px;color:var(--muted)}
+nav a:hover{color:var(--text)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{display:none;width:40px;height:40px;border-radius:12px;background:transparent;border:1px solid var(--glass-line);color:var(--text);cursor:pointer;font-size:18px;line-height:1}
+.mobile-nav{display:none;border-top:1px solid var(--glass-line);padding:14px 6px 6px}
+.mobile-nav.open{display:flex;flex-direction:column;gap:4px}
+.mobile-nav a{padding:10px 8px;text-decoration:none;color:var(--muted);border-radius:10px}
+.mobile-nav a:hover{color:var(--text);background:var(--glass)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:14px;background:var(--cream);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;border:1px solid var(--cream);font-family:inherit;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{background:#fff;transform:translateY(-1px)}
+.btn.ghost{background:var(--glass);color:var(--text);border-color:var(--glass-line)}
+.btn.ghost:hover{background:var(--glass-strong)}
+.btn.small{padding:9px 16px;border-radius:12px}
+.btn svg{width:14px;height:14px;flex:none}
+@media(max-width:760px){nav.main ul{display:none}.menu-btn{display:grid;place-items:center}}
+
+/* hero */
+.hero{text-align:center;padding-block:64px 24px}
+.status{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;font-size:12.5px;color:#e8dcd0}
+.status i{width:8px;height:8px;border-radius:50%;background:#7ed491;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(126,212,145,.5)}50%{box-shadow:0 0 0 7px rgba(126,212,145,0)}}
+.hero h1{font-size:clamp(36px,6.4vw,66px);max-width:18ch;margin:20px auto 0;font-weight:500}
+.hero .lede{color:#e2d4c8;max-width:54ch;margin:22px auto 0;font-size:17px}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;max-width:720px;margin:38px auto 0;border-top:1px solid var(--glass-line);padding-top:22px;text-align:left}
+.facts div{padding-inline:18px}
+.facts div+div{border-left:1px solid var(--glass-line)}
+.facts dt{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.13em;color:var(--muted)}
+.facts dd{margin:6px 0 0;font-size:15px}
+@media(max-width:640px){.facts{grid-template-columns:1fr;gap:14px}.facts div+div{border-left:0;border-top:1px solid var(--glass-line);padding-top:14px}.facts div{padding-inline:0}}
+
+.stage{position:relative;display:grid;grid-template-columns:1fr minmax(0,420px) 1fr;gap:28px;align-items:center;margin-top:56px}
+.stage>*{min-width:0}
+.chat{display:grid;gap:12px;padding:20px;border-radius:28px;background:rgba(60,44,36,.35);text-align:left}
+.chat .top{display:flex;align-items:center;gap:12px;text-align:left;padding-bottom:6px}
+.chat .top img{width:42px;height:42px;border-radius:50%;border:2px solid var(--glass-line);object-fit:cover}
+.chat .top b{display:block;font-size:14px;font-weight:600}
+.chat .top .label{font-size:10px}
+.bubble{padding:11px 15px;border-radius:14px;font-size:14px;line-height:1.45;max-width:90%;animation:rise .5s both}
+.bubble:nth-of-type(3){animation-delay:.1s}.bubble:nth-of-type(4){animation-delay:.2s}.bubble:nth-of-type(5){animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bubble small{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
+.bubble.me{justify-self:end}
+.input{margin-top:6px;padding:12px 16px;border-radius:14px;font-size:13px;color:var(--muted);background:var(--glass);border:1px solid var(--glass-line);min-height:44px}
+.input .caret{display:inline-block;width:7px;height:14px;margin-left:2px;background:var(--amber-bright);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cards{display:grid;gap:14px;align-content:center}
+.cards.left{justify-items:end}
+.fact{padding:14px 18px;border-radius:14px;min-width:150px}
+.fact b{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.fact span{font-size:12.5px;color:var(--muted)}
+.cards.left .fact:nth-child(2){margin-right:28px}
+.cards.left .fact:nth-child(3){margin-right:6px}
+.cards.right{justify-items:start}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;font-size:13px;color:#e8dcd0}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--amber-bright);flex:none}
+.cards.right .chip:nth-child(2){margin-left:24px}
+@media(max-width:900px){
+  .stage{grid-template-columns:1fr;margin-top:44px;gap:20px}
+  .chat{order:1}
+  .cards{order:2;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+  .cards.left,.cards.right{justify-items:stretch}
+  .cards .fact,.cards .chip{margin:0!important}
+  .cards.right{display:flex;flex-wrap:wrap;justify-content:center}
+}
+
+/* marquee */
+.marquee{margin-top:56px;border-block:1px solid var(--glass-line);padding-block:12px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee-track{display:flex;gap:36px;width:max-content;white-space:nowrap;font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);animation:scroll 26s linear infinite}
+.marquee-track span em{font-style:normal;color:var(--amber-bright)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding-block:88px 0}
+.head{display:grid;gap:8px;margin-bottom:36px;max-width:640px}
+.head.split{max-width:none;grid-template-columns:1.1fr .9fr;align-items:end;gap:24px}
+.head.split p{margin:0}
+.head h2{font-size:clamp(28px,4.2vw,42px);margin-top:10px;font-weight:500}
+.head p{color:var(--muted);margin:14px 0 0}
+@media(max-width:760px){.head.split{grid-template-columns:1fr}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+
+.featured{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:stretch;border-radius:24px;padding:14px}
+.featured .body{padding:16px 12px 20px;display:flex;flex-direction:column}
+.num{font-family:var(--font-serif);font-style:italic;color:var(--amber-bright);font-size:15px}
+.meta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.featured h3,.project h3{font-size:26px;margin-bottom:8px}
+.project p,.featured p{color:var(--muted);margin:0 0 16px;font-size:15px}
+.terminal{border-radius:16px;background:#141110;border:1px solid var(--glass-line);padding:16px 18px;font-family:var(--font-mono);font-size:12.5px;line-height:1.75;color:#d8c9bb;overflow:hidden}
+.terminal .t-title{color:var(--muted);border-bottom:1px solid var(--glass-line);padding-bottom:10px;margin-bottom:12px;display:flex;justify-content:space-between;gap:10px}
+.terminal .ok{color:#7ed491}.terminal .warn{color:#e7c36a}.terminal .dim{color:#8a7d70}
+.dash{border-radius:16px;background:#141110;border:1px solid var(--glass-line);padding:18px;display:grid;gap:12px;align-content:start}
+.dash .t-title{color:var(--muted);border-bottom:1px solid var(--glass-line);padding-bottom:10px;display:flex;justify-content:space-between;gap:10px;font-family:var(--font-mono);font-size:12px}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dash-grid div{border:1px solid var(--glass-line);border-radius:12px;padding:12px 14px;background:var(--glass)}
+.dash-grid b{display:block;font-size:18px;letter-spacing:-.02em}
+.dash-grid span{font-size:11px;color:var(--muted);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.08em}
+.dash ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-family:var(--font-mono);font-size:12px;color:#d8c9bb}
+.dash li b{color:var(--amber-bright);font-weight:500}
+.school-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--amber-bright);border-radius:999px;padding:4px 11px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.tags li{font-family:var(--font-mono);font-size:12px;border:1px solid var(--glass-line);border-radius:999px;padding:4px 11px;color:#e8dcd0}
+.links{display:flex;gap:18px;flex-wrap:wrap;margin-top:auto;padding-top:18px}
+.links a{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cream);text-decoration:none;border-bottom:1px solid var(--glass-line);padding-bottom:3px}
+.links a:hover{color:var(--amber-bright);border-color:var(--amber-bright)}
+@media(max-width:860px){.featured{grid-template-columns:1fr}}
+
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:18px}
+.project{border-radius:22px;padding:26px;min-width:0;display:grid;gap:14px;align-content:start;transition:transform .2s,background .2s}
+.project:hover{transform:translateY(-3px);background:var(--glass-strong)}
+.project h3{margin-bottom:0}
+.repo-links{display:flex;flex-wrap:wrap;gap:8px}
+.repo-links a{font-family:var(--font-mono);font-size:12px;text-decoration:none;border:1px solid var(--glass-line);border-radius:999px;padding:5px 12px;color:#e8dcd0}
+.repo-links a:hover{border-color:var(--amber-bright);color:var(--amber-bright)}
+@media(max-width:760px){.projects{grid-template-columns:1fr}}
+
+/* practice */
+.practice{border-top:1px solid var(--cream)}
+.practice-row{display:grid;grid-template-columns:3rem 1fr;gap:18px;border-bottom:1px solid var(--glass-line);padding-block:26px}
+.practice-row h3{font-size:23px;margin-bottom:8px}
+.practice-row p{color:var(--muted);margin:0 0 12px;font-size:15px;max-width:62ch}
+.practice-row .stack{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-bright)}
+
+/* cert */
+.cert{display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;border-radius:24px;padding:clamp(24px,4vw,40px);background:rgba(120,72,48,.28)}
+.cert .shield{width:72px;height:72px;border-radius:20px;display:grid;place-items:center;background:var(--glass);border:1px solid var(--glass-line);color:var(--amber-bright)}
+.cert h3{font-size:clamp(22px,3vw,30px);margin:8px 0 8px}
+.cert p{color:#e2d4c8;margin:0;max-width:56ch;font-size:15px}
+.cert .badge{font-family:var(--font-mono);font-size:12px;text-align:center;border:1px solid var(--glass-line);border-radius:16px;padding:14px 18px;color:#e8dcd0;line-height:1.7}
+.cert .badge b{display:block;font-size:20px;color:var(--cream);letter-spacing:-.02em}
+@media(max-width:760px){.cert{grid-template-columns:1fr;justify-items:start}}
+
+/* perspective */
+.perspective{margin-top:88px;border-radius:28px;padding:clamp(28px,6vw,64px);background:rgba(38,30,26,.85);display:grid;grid-template-columns:.8fr 1.2fr;gap:36px}
+.perspective blockquote{margin:0}
+.perspective blockquote p{font-family:var(--font-serif);font-size:clamp(26px,4vw,44px);line-height:1.15;margin:0;color:var(--cream)}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+.values div{border:1px solid var(--glass-line);border-radius:16px;padding:18px;background:var(--glass)}
+.values b{display:block;margin-bottom:6px;font-size:15px}
+.values p{margin:0;color:var(--muted);font-size:14px}
+@media(max-width:820px){.perspective{grid-template-columns:1fr}.values{grid-template-columns:1fr}}
+
+/* contact */
+.contact{margin-block:88px 56px;padding:clamp(28px,6vw,64px);border-radius:28px;text-align:center;background:rgba(120,72,48,.28);display:grid;gap:22px;justify-items:center}
+.contact h2{font-size:clamp(30px,5vw,52px);max-width:16ch;font-weight:500}
+.contact p{margin:0;color:#e2d4c8;max-width:46ch}
+.email{font-family:var(--font-mono);font-size:15px;user-select:all;overflow-wrap:anywhere;padding:10px 16px;border-radius:12px}
+
+footer{position:relative;z-index:1;max-width:1080px;margin:0 auto;border-top:1px solid var(--glass-line);padding-block:36px 40px;color:var(--muted);font-size:14px}
+.foot-grid{display:grid;grid-template-columns:1.3fr .7fr .7fr 1fr;gap:32px;margin-bottom:32px}
+.foot-grid h3{font-size:11px;font-family:var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.foot-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.foot-grid a{text-decoration:none;color:#e8dcd0}
+.foot-grid a:hover{color:var(--amber-bright)}
+.foot-brand p{margin:12px 0 0;max-width:34ch;line-height:1.6}
+.foot-bottom{border-top:1px solid var(--glass-line);padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+@media(max-width:820px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.foot-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .marquee-track{animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<div class="glow" aria-hidden="true"></div>
+
+<div class="wrap navbar">
+  <div class="nav glass">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true">BM</span>Brian Masila</a>
+    <nav class="main" aria-label="Main">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn small ghost" href="https://github.com/Br1an-devs" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn small" href="#contact">Get in touch
+        <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5l7-7M4.5 3.5h6v6"/></svg>
+      </a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+  <nav class="mobile-nav glass" id="mobile-nav" aria-label="Mobile">
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#contact">Contact</a>
+    <a href="https://github.com/Br1an-devs" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</div>
+
+<main id="main-content" class="wrap">
+  <!-- HERO -->
+  <div class="hero" id="top">
+    <span class="status glass"><i aria-hidden="true"></i>Open to work · projects &amp; internships</span>
+    <h1>Hi, I'm Brian. I build <span class="serif-i">secure, useful</span> things for the web.</h1>
+    <p class="lede">I'm 20, based in Kenya, and I turn rough ideas into apps people can open, understand and trust — from encrypted Python systems to fast, mobile-ready pages and bots.</p>
+    <div class="cta">
+      <a class="btn" href="#work">View selected work
+        <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5l7-7M4.5 3.5h6v6"/></svg>
+      </a>
+      <a class="btn ghost" href="#contact">Ask me anything</a>
+      <a class="btn ghost" href="https://github.com/Br1an-devs" target="_blank" rel="noopener">See my GitHub ↗</a>
+    </div>
+
+    <dl class="facts" aria-label="At a glance">
+      <div><dt>Based in</dt><dd>Kenya · open to remote</dd></div>
+      <div><dt>Focus</dt><dd>Secure web, Python &amp; bots</dd></div>
+      <div><dt>Certified</dt><dd>Cybersecurity — Cisco</dd></div>
+    </dl>
+
+    <div class="stage">
+      <div class="cards left">
+        <div class="fact glass"><b>Kenya</b><span>Based in</span></div>
+        <div class="fact glass"><b>20</b><span>Age</span></div>
+        <div class="fact glass"><b>Cisco</b><span>Cybersecurity cert.</span></div>
+      </div>
+
+      <div class="chat glass" role="img" aria-label="A short conversation about what Brian builds, his security work, and his availability">
+        <div class="top">
+          <img src="https://avatars.githubusercontent.com/u/167668791?v=4" alt="Brian Masila GitHub avatar" width="42" height="42" loading="lazy">
+          <div><b>Brian Masila</b><span class="label">Ask about my work · on GitHub as Br1an-devs</span></div>
+        </div>
+        <div class="bubble glass"><small>Brian</small>Hi! What would you like to know?</div>
+        <div class="bubble glass me"><small>You</small>What do you build?</div>
+        <div class="bubble glass"><small>Brian</small>Secure web apps and tools — most recently Tor_Anonychat: an encrypted, zero-knowledge group chat that runs in the terminal over Tor.</div>
+        <div class="bubble glass me"><small>You</small>Are you available?</div>
+        <div class="bubble glass"><small>Brian</small>Yes — for projects and internships. I'm Cisco-certified in cybersecurity, I document my work properly, and I reply fast. Message me below 👇</div>
+        <div class="input" aria-hidden="true"><span id="typed">Ask me something…</span><span class="caret"></span></div>
+      </div>
+
+      <div class="cards right">
+        <span class="chip glass"><i></i>Open to work</span>
+        <span class="chip glass"><i></i>Security-minded builds</span>
+        <span class="chip glass"><i></i>Clean, documented code</span>
+        <span class="chip glass"><i></i>Mobile-ready pages</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee-track">
+      <span>Python <em>◆</em></span><span>JavaScript / Node <em>◆</em></span><span>AES-256-GCM <em>◆</em></span><span>Tor hidden services <em>◆</em></span><span>WhatsApp automation <em>◆</em></span><span>HTML · CSS · JS <em>◆</em></span><span>Linux / Kali <em>◆</em></span><span>Git &amp; GitHub <em>◆</em></span><span>Cisco Cybersecurity <em>◆</em></span>
+    </div>
+  </div>
+
+  <!-- SELECTED WORK -->
+  <section id="work">
+    <div class="head split reveal">
+      <div>
+        <span class="label">Selected work</span>
+        <h2>Secure things, <span class="serif-i">worth solving.</span></h2>
+      </div>
+      <p>Real systems I've designed and shipped — live demos linked, code on GitHub. Decisions, trade-offs and all: scheduled billing, server-side roles, payment callbacks I don't blindly trust.</p>
+    </div>
+
+    <article class="featured glass reveal">
+      <div class="dash" role="img" aria-label="Mock landlord dashboard for Alevers showing arrears, occupancy, water usage and scheduled WhatsApp reminders">
+        <div class="t-title"><span>ALEVERS · LANDLORD DASHBOARD</span><span style="color:#7ed491">● WhatsApp bot online</span></div>
+        <div class="dash-grid">
+          <div><b>~60</b><span>Tenants</span></div>
+          <div><b>Live</b><span>Rent + water balance</span></div>
+          <div><b>Arrears</b><span>Outstanding, at a glance</span></div>
+          <div><b>Occupancy</b><span>Rooms &amp; blocks</span></div>
+        </div>
+        <ul>
+          <li><b>29th 09:00</b> — meter-reading reminder to caretaker</li>
+          <li><b>30th 08:00</b> — next month's rent generated + WhatsApp'd</li>
+          <li><b>Due day 09:00</b> — “due today” to tenants still owing</li>
+          <li><b>6th 09:00</b> — landlord's monthly billed / arrears summary</li>
+        </ul>
+      </div>
+      <div class="body">
+        <div class="meta"><span class="num">01</span><span class="label" style="color:var(--amber-bright)">Rental management system · Full-stack</span></div>
+        <h3>Alevers Sere Hostels</h3>
+        <p>A staff-only web app for managing a ~60-tenant hostel. Caretakers run tenants, rooms, meter readings and balance corrections day-to-day; the landlord gets arrears, billed trends, occupancy and water usage on one dashboard. Rent is pro-rated for mid-month move-ins, balances are always computed live from charges + adjustments (never a stored running total), and a Baileys WhatsApp bot sends reminders, balances and reports on a Nairobi-time schedule — with dedupe keys so a restart never double-messages a tenant. Tenants reply <span style="font-family:var(--font-mono)">BALANCE</span> to check what they owe.</p>
+        <ul class="tags"><li>NestJS · TypeScript</li><li>Next.js 14 · React</li><li>PostgreSQL · Prisma</li><li>Tailwind</li><li>WhatsApp / Baileys</li><li>Docker</li></ul>
+        <p style="font-size:13px;margin:14px 0 0">Security: bcrypt (12 rounds) + account lockout, JWT in httpOnly · Secure · SameSite=strict cookies, Zod validation, parameterised queries, national IDs AES-256-GCM encrypted at rest with an HMAC blind index, full audit log, Helmet + rate limiting. Every role check is server-side.</p>
+        <div class="links">
+          <a href="https://alevers.vercel.app/" target="_blank" rel="noopener">Live site ↗</a>
+          <a href="https://github.com/Br1an-devs/alevers-rm" target="_blank" rel="noopener">View code ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <div class="projects">
+      <article class="project glass reveal">
+        <div class="meta"><span class="num">02</span><span class="school-badge">🎓 School project</span><span class="label" style="color:var(--amber-bright)">Marketplace · AI + M-Pesa</span></div>
+        <h3>Agri-Konnect</h3>
+        <p>An agricultural marketplace connecting farmers, agrovet owners and buyers across East Africa. Farmers and agrovets post photo listings, manage orders and see live market insights; buyers search with filters, message sellers in-app, then call, WhatsApp or navigate to the pickup point. Fully bilingual (English ⇄ Kiswahili), with a Groq-powered AI listing helper, farm-knowledge assistant and personalised market analysis. Payments use Safaricom Daraja STK Push for <em>payment confirmation</em> — server-side amount + idempotency checks, a reconcile fallback for lost callbacks, and the browser is never trusted to say “paid.”</p>
+        <ul class="tags"><li>Next.js 16 · React 19</li><li>TypeScript</li><li>PostgreSQL · Prisma</li><li>Auth.js</li><li>Groq AI</li><li>M-Pesa Daraja</li></ul>
+        <div class="repo-links">
+          <a href="https://agri-konnect.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
+          <a href="https://github.com/Br1an-devs/agri-konnect" target="_blank" rel="noopener">Code ↗</a>
+        </div>
+      </article>
+
+      <article class="project glass reveal">
+        <div class="meta"><span class="num">03</span><span class="label" style="color:var(--amber-bright)">Desktop automation · Python</span></div>
+        <h3>CogniCore</h3>
+        <p>Desktop automation for everyone — no terminal needed. A point-and-click app (bundled <span style="font-family:var(--font-mono)">CogniCore.exe</span> on Windows, script mode on macOS/Linux) that types and clicks in Word, Excel, AutoCAD and VS Code, and reads code straight from GitHub. Set your repo once in Setup, then one click: type an essay, fill an Excel demo with live formulas, send AutoCAD examples, or clone a repo into VS Code. Ships with 10 original essays and 6 Excel workbooks full of real formulas (SUMIF budgets, PMT loan analysis, gradebooks, inventory alerts).</p>
+        <ul class="tags"><li>Python</li><li>Desktop GUI</li><li>pyautogui-style input</li><li>GitHub API</li><li>Excel / Word / AutoCAD</li></ul>
+        <div class="repo-links">
+          <a href="https://cognicoreapp.vercel.app" target="_blank" rel="noopener">Live site ↗</a>
+          <a href="https://github.com/Br1an-devs/cognicore" target="_blank" rel="noopener">Code ↗</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- Source links above point at the public GitHub repos. -->
+    <p class="glass reveal" style="border-radius:16px;padding:16px 20px;margin:18px 0 0;color:var(--muted);font-size:14px">
+      💬 <strong style="color:var(--cream)">Want the walkthrough?</strong> Every project above is live — click through, then ask me anything about the hard parts: the billing scheduler, the M-Pesa callback checks, or why balances are never stored as a running total.
+    </p>
+
+    <!-- HOBBY PROJECTS -->
+    <div class="head reveal" style="margin-top:72px">
+      <span class="label">Hobby projects</span>
+      <h2>Built for curiosity, <span class="serif-i">finished anyway.</span></h2>
+      <p>Side builds I started because I wanted to understand something properly. Hobby doesn't mean half-done — it means nobody had to ask me to build it.</p>
+    </div>
+
+    <article class="featured glass reveal">
+      <div class="terminal" role="img" aria-label="Terminal mockup of Tor_Anonychat showing a host admitting a guest into an encrypted room">
+        <div class="t-title"><span>◈ SECURECHAT [GROUP]</span><span class="ok">● 2 guests connected</span></div>
+        <div><span class="warn">🔔 Waiting:</span> Charlie</div>
+        <div><span class="dim">[14:21:44]</span> ⚙ ⟶ Bob joined the room</div>
+        <div><span class="dim">[14:21:59]</span> Alice (host): hey everyone</div>
+        <div><span class="dim">[14:22:00]</span> Bob: hello!</div>
+        <div>› /admit Charlie</div>
+        <div class="dim">/quit │ /help │ /admit · /deny · /kick · /who │ AES-256-GCM</div>
+      </div>
+      <div class="body">
+        <div class="meta"><span class="num">H·01</span><span class="label" style="color:var(--amber-bright)">Hobby · Encrypted systems · Python</span><span class="label">2026 · ★ 2</span></div>
+        <h3>Tor_Anonychat</h3>
+        <p>A zero-knowledge, ephemeral group chat (up to 10 people) that runs entirely in the terminal over a Tor hidden service — or a LAN. Hosts admit guests from a lobby (<span style="font-family:var(--font-mono)">/admit</span>), messages use AES-256-GCM with PBKDF2-HMAC-SHA256 (310k iterations), files transfer encrypted + SHA-256 verified, and nothing is ever written to disk. When the session ends, every trace is wiped.</p>
+        <ul class="tags"><li>Python</li><li>cryptography</li><li>AES-256-GCM</li><li>Tor</li><li>Linux</li></ul>
+        <div class="links">
+          <a href="https://github.com/Br1an-devs/Tor_Anonychat" target="_blank" rel="noopener">View code ↗</a>
+          <a href="https://github.com/Br1an-devs/Tor_Anonychat#readme" target="_blank" rel="noopener">Read the security model ↗</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- PRACTICE -->
+  <section id="skills">
+    <div class="head reveal">
+      <span class="label">The practice</span>
+      <h2>How I work — <span class="serif-i">secure, clear, finished.</span></h2>
+      <p>I work across the stack: from encryption and terminals to the interface people actually tap. The common thread is wanting the system to make sense — and to keep people safe while it does.</p>
+    </div>
+    <div class="practice reveal">
+      <div class="practice-row">
+        <span class="num">01</span>
+        <div>
+          <h3>Secure Python &amp; systems</h3>
+          <p>Terminal apps and networked tools built security-first: authenticated encryption, proper key derivation, one-time session codes, and no-logs-by-design. My Tor_Anonychat hobby build (under Work, below) is the proof of work.</p>
+          <p class="stack">Python · cryptography · AES-256-GCM · PBKDF2 · Tor · Linux/Kali</p>
+        </div>
+      </div>
+      <div class="practice-row">
+        <span class="num">02</span>
+        <div>
+          <h3>Full-stack backends, APIs &amp; automation</h3>
+          <p>NestJS and Next.js services with PostgreSQL/Prisma: scheduled jobs that survive restarts without double-sending, payment callbacks verified server-side, and WhatsApp automation through a single swappable sender. Async problems don't scare me — I like tracing them.</p>
+          <p class="stack">TypeScript · NestJS · Next.js · PostgreSQL · Prisma · WhatsApp / Baileys · Docker</p>
+        </div>
+      </div>
+      <div class="practice-row">
+        <span class="num">03</span>
+        <div>
+          <h3>Web &amp; interface engineering</h3>
+          <p>Fast, accessible, mobile-ready pages and interfaces. Layout, type and colour that make a product feel clear before anyone reads a word — with a security mindset behind every form and link.</p>
+          <p class="stack">Next.js · React · TypeScript · Tailwind · HTML/CSS/JS · Accessibility · Bilingual UI</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <div class="head reveal">
+      <span class="label">Certifications</span>
+      <h2>Credentials that <span class="serif-i">back the work.</span></h2>
+    </div>
+    <!-- TODO Brian: add the exact Cisco course name, year and credential/verification link here when ready. -->
+    <div class="cert glass reveal">
+      <div class="shield" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9.4-8 11-4.5-1.6-8-6-8-11V5l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <div>
+        <span class="label" style="color:var(--amber-bright)">Cybersecurity · Cisco</span>
+        <h3>Certificate in Cybersecurity — Cisco</h3>
+        <p>Formal training in cybersecurity fundamentals: understanding threats, protecting networks and systems, and thinking like an attacker so you can build like a defender. It's the theory behind my Tor_Anonychat security model — and how I approach every project.</p>
+      </div>
+      <div class="badge"><b>11</b>public repos<br>on GitHub since 2024</div>
+    </div>
+  </section>
+
+  <!-- PERSPECTIVE -->
+  <section aria-label="Working perspective">
+    <div class="perspective reveal">
+      <div>
+        <span class="label">A working perspective</span>
+        <p style="margin:16px 0 0;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.12em">Brian Masila<br>Developer · Kenya</p>
+        <img src="https://avatars.githubusercontent.com/u/167668791?v=4" alt="Brian Masila" width="88" height="88" loading="lazy" style="width:88px;height:88px;border-radius:20px;border:1px solid var(--glass-line);object-fit:cover;margin-top:22px">
+      </div>
+      <div>
+        <blockquote><p>“Private by design, useful by default — and documented like the next person matters. Because they do.”</p></blockquote>
+        <div class="values" style="margin-top:28px">
+          <div><b>Security-minded, not security-theatre</b><p>Cisco-certified and building with real crypto (AES-GCM, PBKDF2, Tor) — not just padlock icons.</p></div>
+          <div><b>I write it down</b><p>READMEs people can actually follow: setup, threat model, commands, failure modes. Future-you says thanks.</p></div>
+          <div><b>I finish things</b><p>From first sketch to a live, running service — hosted, tested and handed over clean.</p></div>
+          <div><b>Easy to work with</b><p>Fast replies, honest about what's mine vs. forked, and happy to learn your stack on the job.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <div class="contact glass reveal" id="contact">
+    <span class="label">Contact · next step</span>
+    <h2>Have a project, a role, or an idea worth discussing?</h2>
+    <p>Tell me what you're building and where you need a hand — a secure app, a bot, a page that finally works on phones. I read every message and reply fast.</p>
+    <div class="email glass" id="email">brianmasila996@gmail.com</div>
+    <div class="cta" style="margin-top:0">
+      <a class="btn" href="mailto:brianmasila996@gmail.com">Send an email
+        <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5l7-7M4.5 3.5h6v6"/></svg>
+      </a>
+      <button class="btn ghost" id="copy" type="button">Copy address</button>
+      <a class="btn ghost" href="https://github.com/Br1an-devs" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <!-- TODO Brian: replace href="#" below with your LinkedIn URL once ready. -->
+  </div>
+</main>
+
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="#top"><span class="mark" aria-hidden="true">BM</span>Brian Masila</a>
+      <p>I build secure, useful things for the web — Python systems, bots, and interfaces people can trust. Cisco-certified in cybersecurity.</p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Elsewhere</h3>
+      <ul>
+        <li><a href="https://github.com/Br1an-devs" target="_blank" rel="noopener">GitHub ↗</a></li>
+        <li><a href="#" aria-label="LinkedIn coming soon">LinkedIn — soon</a></li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li><a href="mailto:brianmasila996@gmail.com">brianmasila996@gmail.com</a></li>
+        <li>Kenya<br>Open to remote &amp; on-site work</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© <span id="year">2026</span> Brian Masila. All rights reserved.</span>
+    <span>Secure by design · Built with HTML, CSS &amp; JS</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // mobile menu
+  var btn = document.getElementById('menu-btn'), nav = document.getElementById('mobile-nav');
+  btn.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    btn.textContent = open ? '✕' : '☰';
+  });
+  nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.textContent='☰'; }); });
+
+  // copy email (clipboard API + fallback)
+  var copyBtn = document.getElementById('copy'), addr = document.getElementById('email'), timer;
+  copyBtn.addEventListener('click', function(){
+    var text = addr.textContent.trim();
+    function done(){ copyBtn.textContent = 'Copied ✓'; clearTimeout(timer); timer = setTimeout(function(){ copyBtn.textContent = 'Copy address'; }, 1800); }
+    function fallback(){
+      var ta = document.createElement('textarea'); ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){ copyBtn.textContent = 'Copy: ' + text; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+  });
+
+  // rotating chat prompt (respects reduced motion)
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var typed = document.getElementById('typed');
+  if (!reduced && typed){
+    var phrases = ['Ask me something…', 'Can you build it secure?', 'What stack do you use?', 'Are you available?', 'Show me your GitHub…'];
+    var pi = 0, ci = phrases[0].length, dir = -1;
+    setInterval(function(){
+      var word = phrases[pi];
+      ci += dir;
+      if (ci <= 0){ ci = 0; dir = 1; pi = (pi + 1) % phrases.length; word = phrases[pi]; }
+      if (ci >= word.length){ ci = word.length; dir = -1; }
+      typed.textContent = phrases[pi].slice(0, ci) || 'Ask me something…';
+    }, 55);
+  }
+
+  // reveal on scroll
+  var items = document.querySelectorAll('.reveal');
+  if (reduced || !('IntersectionObserver' in window)) { items.forEach(function(el){ el.classList.add('in'); }); }
+  else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    items.forEach(function(el){ io.observe(el); });
+  }
+
+  // duplicate marquee track for seamless loop
+  var track = document.getElementById('marquee-track');
+  if (track) track.innerHTML += track.innerHTML;
+})();
+</script>
+</body>
+</html>
