@@ -1771,20 +1771,6 @@ footer {
       }, 600);
     });
   }
-    var addr = 'brianmasila996@gmail.com';
-    function done() { showToast('Email copied to clipboard ✓'); }
-    function fallback() {
-      var ta = document.createElement('textarea');
-      ta.value = addr; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); done(); } catch (e) { showToast('Copy: ' + addr); }
-      document.body.removeChild(ta);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(addr).then(done, fallback);
-    } else { fallback(); }
-  }
-
   /* ── Building ticker ── */
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var tickerEl = qs('#ticker-text');
