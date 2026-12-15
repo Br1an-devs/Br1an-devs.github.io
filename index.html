@@ -592,7 +592,14 @@ section { padding-block: 96px 0; }
 .featured:hover::before { opacity: 1; }
 .featured-vis { background: rgba(18,12,8,.9); }
 .featured-vis.shot { display: block; min-height: 280px; }
-.project-shot { display: block; width: 100%; height: 100%; min-height: 280px; object-fit: cover; object-position: top center; }
+.project-shot { display: block; width: 100%; height: 100%; min-height: 280px; object-fit: contain; object-position: center; background: #100e0c; }
+/* Alevers: taller portrait panel so the full-page screenshot displays large + readable */
+.featured.featured-tall .featured-vis.shot { min-height: 640px; }
+.featured.featured-tall .project-shot { min-height: 640px; }
+@media (max-width: 860px) {
+  .featured.featured-tall .featured-vis.shot { min-height: 440px; }
+  .featured.featured-tall .project-shot { min-height: 440px; }
+}
 .featured .body {
   padding: 32px;
   display: flex;
@@ -1093,6 +1100,78 @@ footer {
 @media(max-width:480px) { .foot-grid { grid-template-columns: 1fr; } }
 
 /* ================================================================
+   CONTACT FORM
+================================================================ */
+.contact-form {
+  width: 100%;
+  max-width: 540px;
+  display: grid;
+  gap: 16px;
+  padding: 32px;
+  border-radius: var(--radius-xl);
+  text-align: left;
+}
+.form-row { display: grid; gap: 7px; }
+.form-row label {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--text2);
+}
+.form-row input,
+.form-row textarea {
+  width: 100%;
+  background: rgba(255,240,220,.05);
+  border: 1px solid var(--glass-line);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--text);
+  transition: border-color .15s, background .15s;
+  resize: vertical;
+}
+.form-row input::placeholder,
+.form-row textarea::placeholder { color: var(--muted); }
+.form-row input:focus,
+.form-row textarea:focus {
+  outline: none;
+  border-color: var(--amber);
+  background: rgba(255,240,220,.08);
+}
+.form-row input.error,
+.form-row textarea.error { border-color: #e06c75; }
+.form-error {
+  font-size: 12px;
+  color: #e06c75;
+  margin-top: 2px;
+  display: none;
+}
+.form-error.show { display: block; }
+.contact-form .btn { justify-self: start; margin-top: 4px; }
+.contact-success {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 40px 20px;
+  text-align: center;
+}
+.contact-success.show { display: flex; }
+.success-icon {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: rgba(126,212,145,.12);
+  border: 1px solid rgba(126,212,145,.3);
+  display: grid;
+  place-items: center;
+  color: #7ed491;
+}
+.contact-success h3 { font-size: 22px; font-weight: 600; }
+.contact-success p { color: var(--text2); margin: 0; max-width: 36ch; }
+
+/* ================================================================
    REDUCED MOTION
 ================================================================ */
 @media(prefers-reduced-motion:reduce) {
@@ -1223,9 +1302,9 @@ footer {
     </div>
 
     <!-- FEATURED 01: ALEVERS -->
-    <article class="featured reveal" aria-label="Alevers Sere Hostels — featured project">
+    <article class="featured featured-tall reveal" aria-label="Alevers Sere Hostels — featured project">
       <a class="featured-vis shot" href="https://alevers.vercel.app/" target="_blank" rel="noopener" aria-label="Visit the live Alevers Sere Hostels site">
-        <img class="project-shot" src="screenshots/alevers-landing.jpg" alt="Screenshot of the live Alevers Sere Hostels landing page" loading="lazy" width="1280" height="800">
+        <img class="project-shot" src="screenshots/alevers-landing.jpg" alt="Full-page screenshot of the live Alevers Sere Hostels landing page, from hero through photo gallery to footer" loading="lazy" width="800" height="874">
       </a>
       <div class="body">
         <div class="meta">
@@ -1665,8 +1744,33 @@ footer {
     toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2500);
   }
 
-  /* ── Copy email ── */
-  function copyEmail() {
+  /* ── Contact form ── */
+  var contactForm = qs('#contact-form');
+  var contactSuccess = qs('#contact-success');
+  if (contactForm) {
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nameEl = qs('#cf-name');
+      var emailEl = qs('#cf-email');
+      var msgEl = qs('#cf-msg');
+      var valid = true;
+      [nameEl, emailEl, msgEl].forEach(function (el) { el.classList.remove('error'); });
+      if (!nameEl.value.trim()) { nameEl.classList.add('error'); valid = false; }
+      if (!emailEl.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value)) { emailEl.classList.add('error'); valid = false; }
+      if (!msgEl.value.trim()) { msgEl.classList.add('error'); valid = false; }
+      if (!valid) return;
+      var submitBtn = qs('#cf-submit');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+      var subject = encodeURIComponent('Portfolio enquiry from ' + nameEl.value.trim());
+      var body = encodeURIComponent('Name: ' + nameEl.value.trim() + '\nEmail: ' + emailEl.value.trim() + '\n\n' + msgEl.value.trim());
+      window.location.href = 'mailto:brianmasila996@gmail.com?subject=' + subject + '&body=' + body;
+      setTimeout(function () {
+        contactForm.hidden = true;
+        if (contactSuccess) { contactSuccess.hidden = false; contactSuccess.classList.add('show'); }
+      }, 600);
+    });
+  }
     var addr = 'brianmasila996@gmail.com';
     function done() { showToast('Email copied to clipboard ✓'); }
     function fallback() {
@@ -1680,29 +1784,9 @@ footer {
       navigator.clipboard.writeText(addr).then(done, fallback);
     } else { fallback(); }
   }
-  var copyBtn = qs('#copy-btn'), emailDisplay = qs('#email-display');
-  if (copyBtn) copyBtn.addEventListener('click', copyEmail);
-  if (emailDisplay) {
-    emailDisplay.addEventListener('click', copyEmail);
-    emailDisplay.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') copyEmail(); });
-  }
-
-  /* ── Rotating chat prompt ── */
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var typedEl = qs('#typed');
-  if (!reduced && typedEl) {
-    var phrases = ['Ask me something…', 'Can you build it secure?', 'What stack do you use?', 'Are you available?', 'Show me your GitHub…', 'How do you handle auth?'];
-    var pi = 0, ci = phrases[0].length, dir = -1;
-    setInterval(function () {
-      var word = phrases[pi];
-      ci += dir;
-      if (ci <= 0) { ci = 0; dir = 1; pi = (pi + 1) % phrases.length; }
-      if (ci >= phrases[pi].length) { ci = phrases[pi].length; dir = -1; }
-      typedEl.textContent = phrases[pi].slice(0, ci) || '';
-    }, 55);
-  }
 
   /* ── Building ticker ── */
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var tickerEl = qs('#ticker-text');
   if (!reduced && tickerEl) {
     var builds = [
